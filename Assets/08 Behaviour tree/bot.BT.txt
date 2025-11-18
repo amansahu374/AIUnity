@@ -1,0 +1,22 @@
+tree("Root")
+	sequence
+		tree("BotMovement")
+
+tree("BotMovement")
+	parallel
+		mute tree("Attack")
+		mute tree("Wander")
+
+tree("Wander")
+	while not PlayerInRange 
+		sequence
+			PickRandomDestination
+			MoveToDestination
+
+tree("Attack")
+	while PlayerInRange 
+		sequence
+			TargetPlayer
+			LookAtPlayer
+			Wait (.2)
+			AttackPlayer
